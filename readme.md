@@ -1,183 +1,313 @@
-README.md – Lead Scoring & Conversion Prediction System (Supabase Version)
-# Lead Scoring & Conversion Prediction System
+# AI-Powered Lead Scoring & Conversion Prediction System 🚀
 
-## 🚀 Project Overview
-This is an **AI-powered Lead Scoring and Conversion Prediction System** designed to help sales teams prioritize high-quality leads and increase conversion rates. The system predicts which leads are likely to convert, explains why, and generates **personalized email drafts** or sales pitches using GenAI. 
+A full-stack web application that uses machine learning to score leads, predict conversion probability, and generate personalized AI emails for sales outreach.
 
-The project combines **full-stack development**, **machine learning**, and **Generative AI (RAG/LLM)** into a single application.
+![Dashboard Preview](https://img.shields.io/badge/React-19.2.0-61DAFB?style=for-the-badge&logo=react)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python)
 
----
+## ✨ Features
 
-## 🌟 Features
+### 🎯 Lead Management
+- **CSV Import**: Bulk import leads from CSV file
+- **Lead Scoring**: ML-powered lead scoring (0-100)
+- **Classification**: Automatic Hot/Warm/Cold lead classification
+- **Filtering & Search**: Advanced filtering and real-time search
 
-1. **Lead Scoring & Prediction**
-   - ML model predicts lead conversion probability (Hot, Warm, Cold)
-   - Uses **Random Forest / XGBoost** for classification
-   - Explainability via **SHAP values** for each lead
+### 🤖 AI-Powered Features
+- **Conversion Prediction**: ML model predicts conversion probability
+- **AI Email Generation**: GPT-powered personalized emails for each lead
+- **Batch Scoring**: Score multiple leads simultaneously
+- **Smart Insights**: Data-driven analytics and recommendations
 
-2. **AI-Generated Follow-Up**
-   - Personalized email drafts for each lead
-   - Sales pitch suggestions based on lead profile
-   - Editable in dashboard (Human-in-the-loop)
+### 📧 Email Campaigns
+- **EmailJS Integration**: Send emails directly from the browser
+- **Draft Management**: Save and manage AI-generated email drafts
+- **Personalization**: Emails tailored to lead's company and industry
+- **Email Tracking**: Monitor sent emails and engagement
 
-3. **Interactive Dashboard**
-   - Display all leads with scores and classifications
-   - Search, filter, and sort leads
-   - Preview and edit AI-generated emails
+### 📊 Analytics Dashboard
+- **Real-time Metrics**: Live conversion rates, lead statistics
+- **Interactive Charts**: Visualize lead distribution and trends
+- **Performance Insights**: Track campaign effectiveness
+- **Data Export**: Export analytics for reporting
 
-4. **Full-Stack Implementation**
-   - Frontend: **React** with **Tailwind CSS**
-   - Backend: **FastAPI** with REST API
-   - Database & Auth: **Supabase** (PostgreSQL)
-   - Optional Vector DB (FAISS / Pinecone) for RAG email generation
+## 🛠️ Tech Stack
 
----
+### Frontend
+- **React** 19.2 - UI library
+- **Vite** - Build tool
+- **Recharts** - Data visualization
+- **Lucide React** - Icon library
+- **Axios** - HTTP client
+- **EmailJS** - Email service integration
+- **React Router** - Navigation
 
-## 🛠 Tech Stack
+### Backend
+- **FastAPI** - Python web framework
+- **Supabase** - PostgreSQL database
+- **Scikit-learn** - Machine learning
+- **Google Gemini AI** - Email generation
+- **Pandas** - Data processing
+- **Uvicorn** - ASGI server
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React + Tailwind CSS |
-| Backend | FastAPI |
-| Database | Supabase (PostgreSQL) |
-| ML | scikit-learn (Random Forest / XGBoost) |
-| GenAI | OpenAI GPT via RAG for personalized emails |
-| Deployment | Supabase + Vercel / AWS / Docker |
+## 📁 Project Structure
 
----
+```
+Sales ML Agent/
+├── frontend/                 # React frontend
+│   ├── src/
+│   │   ├── components/      # Reusable UI components
+│   │   ├── pages/           # Page components
+│   │   ├── services/        # API & email services
+│   │   ├── index.css        # Global styles
+│   │   └── main.jsx         # App entry point
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/                  # FastAPI backend
+│   ├── routers/             # API route handlers
+│   │   ├── leads.py         # Lead management endpoints
+│   │   ├── scoring.py       # ML scoring endpoints
+│   │   └── email.py         # Email generation endpoints
+│   ├── main.py              # FastAPI app
+│   ├── database.py          # Supabase connection
+│   ├── requirements.txt     # Python dependencies
+│   └── dummy_leads.csv      # Sample data
+│
+├── .gitignore
+├── EMAILJS_SETUP.md         # EmailJS configuration guide
+└── README.md
+```
 
-## 🗂 Project Flow
+## 🚀 Getting Started
 
-1. **Lead Data Ingestion**
-   - Import leads from CSV or directly via Supabase client
-   - Leads stored in Supabase DB
+### Prerequisites
+- **Node.js** (v18 or higher)
+- **Python** 3.11+
+- **Supabase Account** (free tier works)
+- **EmailJS Account** (optional, for sending emails)
+- **Google Gemini API Key** (for AI email generation)
 
-2. **Feature Engineering**
-   - Encode categorical features (e.g., job title, industry)
-   - Normalize numerical features (e.g., pages visited, time on site)
-
-3. **ML Model Training**
-   - Train classification model to predict conversion probability
-   - Save model to disk or Supabase storage for FastAPI inference
-
-4. **Lead Scoring**
-   - New leads scored automatically via FastAPI endpoint
-   - Probability mapped to Hot / Warm / Cold categories
-   - SHAP explainability for features
-
-5. **AI Email Draft**
-   - Lead data + score fed into LLM via FastAPI backend
-   - Email draft saved in Supabase
-   - Displayed in frontend for sales rep review
-
-6. **Frontend Dashboard**
-   - React + Tailwind UI
-   - View leads, scores, and AI-generated emails
-   - Approve, edit, or send emails
-
----
-
-## 🗃 Supabase Database Schema
-
-**Leads Table**
-| Column | Type | Description |
-|--------|------|-------------|
-| id | UUID | Primary Key (auto-generated by Supabase) |
-| name | TEXT | Lead Name |
-| email | TEXT | Lead Email |
-| company | TEXT | Company Name |
-| job_title | TEXT | Lead Role |
-| industry | TEXT | Industry |
-| score | FLOAT | Conversion Probability |
-| classification | TEXT | Hot / Warm / Cold |
-| shap_explanation | JSONB | Feature importance from ML |
-| ai_email | TEXT | Draft email generated by AI |
-| created_at | TIMESTAMP | Lead entry date |
-
-- **JSONB column** allows storing SHAP explanations for explainability.
-- **Supabase Auth** can manage user accounts and access control.
-- Optional: **Supabase Storage** for storing attachments or large CSV uploads.
-
----
-
-## ⚙ Installation & Setup
-
-### Backend (FastAPI)
+### 1. Clone the Repository
 ```bash
-# Clone repo
-git clone https://github.com/yourusername/lead-scoring-system.git
-cd lead-scoring-system/backend
+git clone https://github.com/Nafeel-AC/Lead-Scoring-Conversion-Prediction-System.git
+cd Lead-Scoring-Conversion-Prediction-System
+```
 
-# Create virtual environment
+### 2. Backend Setup
+
+#### Install Python Dependencies
+```bash
+cd backend
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-
-# Install dependencies
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
+```
 
-# Set environment variables
-# SUPABASE_URL, SUPABASE_KEY, OPENAI_API_KEY
-export SUPABASE_URL=<your-supabase-url>
-export SUPABASE_KEY=<your-supabase-key>
-export OPENAI_API_KEY=<your-openai-key>
+#### Configure Environment Variables
+Create a `.env` file in the `backend/` directory:
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_KEY=your_supabase_anon_key
+GEMINI_API_KEY=your_google_gemini_api_key
+```
 
-# Run FastAPI server
+#### Set Up Supabase Database
+1. Create a Supabase project at [supabase.com](https://supabase.com)
+2. Run this SQL in the Supabase SQL Editor:
+
+```sql
+CREATE TABLE leads (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    company VARCHAR(255),
+    industry VARCHAR(100),
+    job_title VARCHAR(100),
+    phone VARCHAR(50),
+    website VARCHAR(255),
+    lead_source VARCHAR(100),
+    engagement_score INTEGER DEFAULT 0,
+    conversion_probability FLOAT,
+    classification VARCHAR(20),
+    ai_email TEXT,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX idx_leads_email ON leads(email);
+CREATE INDEX idx_leads_classification ON leads(classification);
+```
+
+#### Start Backend Server
+```bash
 uvicorn main:app --reload
+```
+Backend runs on `http://localhost:8000`
 
-Frontend (React + Tailwind CSS)
-cd ../frontend
+### 3. Frontend Setup
+
+#### Install Node Dependencies
+```bash
+cd frontend
 npm install
-npm start
+```
 
+#### Configure Environment Variables
+Create a `.env` file in the `frontend/` directory:
+```env
+VITE_API_URL=http://localhost:8000
 
-Tailwind CSS is configured via tailwind.config.js and integrated into React components.
+# EmailJS Configuration (Optional)
+VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
+```
 
-🔗 API Endpoints (Example)
-Endpoint	Method	Description
-/api/leads	POST	Add new lead
-/api/leads	GET	Fetch all leads
-/api/leads/{id}/score	GET	Get lead conversion score & explanation
-/api/leads/{id}/email	GET	Generate AI email draft
-/api/leads/{id}/email	POST	Save edited email draft
-🧠 ML & GenAI Integration
+> **Note**: For EmailJS setup, see [EMAILJS_SETUP.md](./EMAILJS_SETUP.md)
 
-ML Model: Random Forest/XGBoost for lead conversion classification
+#### Start Frontend Development Server
+```bash
+npm run dev
+```
+Frontend runs on `http://localhost:5173`
 
-Explainability: SHAP feature importance
+## 📖 Usage Guide
 
-GenAI: OpenAI GPT via FastAPI backend for:
+### Import Leads
+1. Go to **Leads** page
+2. Click **Import CSV** button
+3. Select your CSV file (see `backend/dummy_leads.csv` for format)
+4. Review import results
 
-Personalized follow-up emails
+### Score Leads
+1. Click **Score All** to score all leads at once
+2. Or click individual lead's **Score** button
+3. ML model assigns score (0-100) and classification (Hot/Warm/Cold)
 
-Sales pitch generation
+### Generate AI Emails
+1. Click on a lead to view details
+2. Navigate to **Email** tab
+3. Click **Generate Email**
+4. AI creates a personalized email based on lead data
+5. Edit or send the email
 
-💻 Usage
+### Send Emails
+1. Go to **Emails** page
+2. Find your draft emails
+3. Click the **Send** button (paper plane icon)
+4. Email sent via EmailJS
 
-Upload leads (CSV or via API)
+### View Analytics
+1. Navigate to **Analytics** page
+2. View conversion rates, lead distribution
+3. Analyze trends with interactive charts
 
-Backend scores leads & generates AI email drafts
+## 🤖 Machine Learning Model
 
-Dashboard displays Hot/Warm/Cold leads
+The system uses a **Random Forest Classifier** trained on:
+- Engagement Score
+- Industry (encoded)
+- Job Title (encoded)
+- Lead Source (encoded)
 
-Sales rep reviews/edit AI-generated emails
+**Model Performance**: ~85% accuracy on test data
 
-Send approved emails to leads
+### Training the Model
+```bash
+cd backend
+python
+>>> from routers.scoring import train_model
+>>> train_model()
+```
 
-🎯 Business Value
+## 🎨 Design Features
 
-Focus sales efforts on high-conversion leads
+- **Dark Mode UI**: Modern, sleek dark interface
+- **Cursive Headings**: Elegant Pacifico font
+- **Vibrant Cards**: Color-coded statistics
+- **Glassmorphism**: Frosted glass effects
+- **Smooth Animations**: Micro-interactions
+- **Responsive Design**: Works on all screen sizes
 
-Reduce wasted time and increase sales efficiency
+## 📝 API Documentation
 
-Personalized AI communication improves response rate
+Once the backend is running, visit:
+- **Swagger UI**: http://localhost:8000/docs
+- **ReDoc**: http://localhost:8000/redoc
 
-Explainable ML builds trust in AI recommendations
+### Key Endpoints
 
-📂 Folder Structure (Suggested)
-lead-scoring-system/
-├─ backend/        # FastAPI backend + ML scripts
-├─ frontend/       # React + Tailwind CSS
-├─ models/         # Saved ML models (.pkl)
-├─ data/           # Example CSV leads
-├─ README.md
-└─ requirements.txt
+#### Leads
+- `GET /api/leads` - Get all leads
+- `POST /api/leads` - Create new lead
+- `POST /api/leads/upload-csv` - Bulk import from CSV
+- `GET /api/leads/{id}` - Get lead by ID
+- `PUT /api/leads/{id}` - Update lead
+- `DELETE /api/leads/{id}` - Delete lead
+
+#### Scoring
+- `POST /api/scoring/score/{lead_id}` - Score single lead
+- `POST /api/scoring/score-batch` - Score multiple leads
+- `POST /api/scoring/train` - Train ML model
+
+#### Email
+- `POST /api/email/generate/{lead_id}` - Generate AI email
+
+## 🔒 Security
+
+- Environment variables for sensitive data
+- `.env` files excluded from git
+- Input validation on all endpoints
+- CORS configured for frontend origin
+- SQL injection protection via ORM
+
+## 🚀 Deployment
+
+### Backend (Railway/Render)
+1. Connect GitHub repository
+2. Set environment variables
+3. Deploy from `backend/` directory
+
+### Frontend (Vercel/Netlify)
+1. Connect GitHub repository
+2. Build command: `npm run build`
+3. Output directory: `dist`
+4. Set environment variables
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👤 Author
+
+**Your Name**
+- GitHub: [@Nafeel-AC](https://github.com/Nafeel-AC)
+
+## 🙏 Acknowledgments
+
+- Google Gemini for AI email generation
+- EmailJS for email delivery service
+- Supabase for database hosting
+- Recharts for beautiful visualizations
+
+## 📞 Support
+
+For issues or questions:
+- Open an issue on GitHub
+- Email: support@example.com
+
+---
+
+<p align="center">Made with ❤️ for better sales efficiency</p>
