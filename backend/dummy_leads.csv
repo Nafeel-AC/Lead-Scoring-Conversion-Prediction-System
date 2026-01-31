@@ -1,0 +1,11 @@
+name,email,company,job_title,industry,pages_visited,time_on_site,email_opens,email_clicks,form_submissions,downloads
+John Doe,john.doe@techcorp.com,TechCorp,CTO,Technology,15,120.5,3,1,1,2
+Jane Smith,jane.smith@healthplus.org,HealthPlus,Marketing Director,Healthcare,8,45.0,2,0,0,1
+Michael Brown,m.brown@finsecure.io,FinSecure,Financial Analyst,Finance,25,300.0,5,3,2,5
+Emily fast,emily.fast@edulearn.edu,EduLearn,Administrator,Education,2,10.0,0,0,0,0
+David Wilson,david.w@constructco.net,ConstructCo,Project Manager,Construction,5,60.2,1,0,0,0
+Sarah Jenkins,sarah.j@retailgiant.com,RetailGiant,Buyer,Retail,12,180.0,4,2,1,3
+Robert Lee,robert.lee@autotech.com,AutoTech,Engineer,Automotive,20,240.5,6,4,2,4
+Lisa Taylor,lisa.t@greenenergy.com,GreenEnergy,Sustainability Officer,Energy,10,90.0,3,1,1,1
+James Miller,j.miller@logisticsx.com,LogisticsX,Operations Manager,Logistics,18,210.0,4,2,1,2
+Patricia Moore,patricia.m@legalpartners.com,LegalPartners,Attorney,Legal,7,50.5,2,0,0,1
